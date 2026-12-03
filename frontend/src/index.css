@@ -213,3 +213,109 @@ mark { background: rgba(124, 131, 255, 0.35); color: #fff; padding: 1px 2px; bor
   .l-grid, .l-grid.two { grid-template-columns: 1fr; }
   .l-hero h1 { font-size: 32px; }
 }
+
+/* =====================================================================
+   RESPONSIVE ADDITIONS (layout/styling only, no logic changes)
+   ===================================================================== */
+
+/* Prevent long filenames / quotes / words from breaking layouts */
+img, svg, video { max-width: 100%; height: auto; }
+.card, .clause, .quote, .redline, .page-sub, .notice { overflow-wrap: anywhere; }
+
+/* Tables scroll sideways inside their card instead of overflowing the page */
+.card table {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+}
+
+/* ---------- Tablet and below ---------- */
+@media (max-width: 1000px) {
+  .main { padding: 24px 24px; }
+  .contract-panel { max-height: 70vh; }
+}
+
+/* ---------- Sidebar becomes a top bar ---------- */
+@media (max-width: 768px) {
+  .shell { flex-direction: column; min-height: 100vh; }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sidebar .logo { margin: 0 auto 0 0; font-size: 15px; }
+  .nav-item {
+    width: auto;
+    margin-bottom: 0;
+    padding: 8px 12px;
+  }
+  .nav-item.active { box-shadow: inset 0 -2px 0 var(--brand); }
+
+  .main { padding: 18px 16px; width: 100%; }
+  .page-title { font-size: 21px; }
+  .card { padding: 16px; border-radius: 12px; }
+
+  .topbar { flex-wrap: wrap; gap: 10px; }
+
+  /* Landing */
+  .landing { padding: 0 16px 32px; }
+  .l-top { padding: 14px 0; gap: 10px; }
+  .l-hero { padding: 40px 0 30px; }
+  .l-hero p { font-size: 15.5px; }
+  .l-section { padding: 24px 0; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 560px) {
+  body { font-size: 14px; }
+
+  .stats { gap: 10px; }
+  .stat { padding: 12px 14px; }
+  .stat .n { font-size: 22px; }
+  .stat .l { font-size: 11px; }
+
+  .notice { font-size: 12.5px; padding: 8px 12px; margin-bottom: 16px; }
+  .page-sub { margin-bottom: 16px; }
+
+  /* Bigger touch targets; 16px inputs stop iOS from zooming on focus */
+  .input { font-size: 16px; padding: 11px 12px; }
+  .btn { padding: 10px 16px; }
+  .btn.sm { padding: 8px 12px; }
+
+  .dropzone { padding: 20px 14px; }
+
+  .helper { display: block; margin: 8px 0 0; }
+
+  /* Review page */
+  .clause { padding: 14px; }
+  .clause-head { flex-wrap: wrap; }
+  .actions .btn { flex: 1 1 auto; text-align: center; }
+  .chips { gap: 8px; margin-bottom: 16px; }
+  .chip { padding: 5px 11px; font-size: 12.5px; }
+  .contract-body { font-size: 12px; padding: 12px; }
+
+  /* Landing */
+  .l-top { flex-wrap: wrap; }
+  .l-hero h1 { font-size: 26px; }
+  .l-hero .l-actions { flex-wrap: wrap; }
+
+  /* Auth */
+  .auth-wrap { padding: 16px; align-items: start; padding-top: 8vh; }
+  .auth-card { max-width: 100%; }
+}
+
+/* ---------- Very small phones ---------- */
+@media (max-width: 360px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .sidebar .logo { font-size: 14px; }
+  .l-hero h1 { font-size: 23px; }
+}
