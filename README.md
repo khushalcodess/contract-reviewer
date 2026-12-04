@@ -168,7 +168,40 @@ python -m pytest -q
 ```
 
 **Reproduce the experiments.** Download CUAD v1 from the [Atticus Project](https://www.atticusprojectai.org/cuad) into `data/CUAD_v1/`, then run the numbered notebooks in `notebooks/`. Embeddings are cached in `data/cache`, so a contract is embedded once. A free Colab GPU speeds up the large embedding runs.
+## Deployment
 
+The application is deployed on **one small cloud server** (AWS Lightsail, EC2 or any VPS) and the whole stack runs with **Docker Compose**. The public address is a free **DuckDNS** subdomain.
+
+**Live demo:** [https://contractreviewer.duckdns.org](https://contractreviewer.duckdns.org/)
+
+| Item | Choice |
+|---|---|
+| Server | [Lightsail / EC2 / VPS], [vCPU, RAM], [region] |
+| Operating system | [e.g. Ubuntu LTS] |
+| Process management | Docker Compose |
+| Domain | `contractreviewer.duckdns.org`, a DuckDNS subdomain mapped to the server's public IP |
+| HTTPS | Enabled [add how: e.g. Caddy, Nginx with Let's Encrypt] |
+| Open ports | [e.g. 22 for SSH, 80/443 for web; the database port is not exposed publicly] |
+| Secrets | `.env` file on the server, ignored by Git |
+
+**Deploy on your own server:**
+
+```bash
+# 1. Create a small Linux server and open the web ports (80/443)
+# 2. Install Docker and Docker Compose, then clone the repository
+git clone https://github.com/khushalcodess/contract-reviewer.git
+cd contract-reviewer
+
+# 3. Create .env with LLM_API_KEY, LLM_BASE_URL and LLM_MODEL (never commit it)
+
+# 4. Start the stack
+docker compose up -d
+```
+
+5. Create a subdomain on [duckdns.org](https://www.duckdns.org) and set it to the server's public IP.
+6. Open your DuckDNS address in a browser, upload a contract and open the review.
+
+This is a single-server demonstration setup. It has no load balancer, no autoscaling and no separate job queue, and a free DuckDNS name is not meant for production use. Use public or sample contracts only.
 ## Project structure
 
 ```
